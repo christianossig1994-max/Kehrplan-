@@ -146,7 +146,7 @@ async function processWhisperRecording(s){
     if(whisperSession!==s)return;
     whisperSession=null;$('listen').disabled=false;voiceFinishLabel('Text übernehmen',false);
     $('voiceText').value=result.text||'';
-    $('voiceStatus').textContent=result.text?'Whisper-Text prüfen und übernehmen.':'Keine Sprache erkannt. Bitte erneut versuchen.';
+    $('voiceStatus').textContent=result.text?'Whisper-Text prüfen und übernehmen (Wiederholungsschutz aktiv).':'Keine Sprache erkannt. Bitte erneut versuchen.';
     $('whisperSettingsStatus').textContent=whisperLabels[s.model]+' ist bereit.';
   }catch(e){showWhisperError(s,e);}
 }
