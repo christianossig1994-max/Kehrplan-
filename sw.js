@@ -1,6 +1,6 @@
-const CACHE='kehrplan-2410-v1';
+const CACHE='kehrplan-2411-v1';
 const RUNTIME='kehrplan-whisper-runtime-v1';
-const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./whisper-worker.js','./whisper-ui.js'];
+const ASSETS=['./','./index.html','./kaminofen.webp','./manifest.webmanifest','./icon-192.png','./icon-512.png','./whisper-worker.js','./whisper-ui.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(path=>new Request(path,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kehrplan-')&&k!==CACHE&&k!==RUNTIME).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
