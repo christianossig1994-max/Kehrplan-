@@ -1,4 +1,4 @@
-const CACHE='kehrplan-249-v1';
+const CACHE='kehrplan-2410-v1';
 const RUNTIME='kehrplan-whisper-runtime-v1';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./whisper-worker.js','./whisper-ui.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(path=>new Request(path,{cache:"reload"})))).then(()=>self.skipWaiting())));
